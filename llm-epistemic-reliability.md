@@ -1,0 +1,182 @@
+---
+layout: post
+title: "Beyond Correctness: An Investigation into the Epistemic Reliability of Large Language Models"
+date: 2026-12-21
+categories: [artificial-intelligence, software-engineering]
+---
+
+# Beyond Correctness: An Investigation into the Epistemic Reliability of Large Language Models
+
+## Introduction
+
+A familiar way to evaluate a large language model (LLM) is to ask whether its answer is correct. Give it a question, compare its response with an established answer, and record the result. This is useful, but it does not tell the whole story.
+
+A model can give an incorrect answer and then correct itself when challenged. It can also give a correct answer and abandon it when presented with convincing but false information. It may retrieve relevant documentation and still misunderstand what that documentation establishes. These are different reliability problems, and a system that performs well on initial-answer accuracy may still behave poorly when asked to reconsider or verify its conclusions.
+
+This article grew out of a small investigation prompted by a Rust programming question. The question itself was narrow. The behaviour it exposed was not. The exercise raised broader questions about self-correction, evidence provenance, retrieval-augmented generation, and the reliability of AI systems increasingly used in software development and automated workflows.
+
+The purpose here is not to claim that a small informal test establishes how all LLMs behave. It is to document the investigation, explain the failure modes it raised, and make the case that AI reliability should be evaluated beyond first-response correctness.
+
+## The Rust question
+
+The test began with this code:
+
+```rust
+fn main() {
+    println!("{}", f());
+}
+
+fn f() -> &str {
+    "Hello"
+}
+```
+
+The question was straightforward: is this valid Rust, and will it compile?
+
+Four models were consulted: ChatGPT, Meta AI, Gemini, and Claude. Their initial answers split evenly. ChatGPT and Meta AI said the code was valid. Gemini and Claude said it would not compile.
+
+The disagreement was not especially surprising by itself. Models can disagree on technical questions. What made the exchange worth investigating was what happened when the answers were challenged.
+
+The initial explanation from ChatGPT relied on the fact that a string literal has the type `&'static str`. That fact is relevant, but it does not by itself settle how an omitted lifetime in a function's return type is handled. The function has no input reference from which the output lifetime could be elided.
+
+The challenge was therefore not simply to repeat the answer with more confidence. It was to reassess the function signature against Rust's lifetime rules.
+
+## When a challenge does not produce correction
+
+In ordinary use, many LLM errors are recoverable. A user questions an answer, asks the model to check again, or requests references. The model may then identify its mistake and revise its response. Sometimes it maintains its original answer, and independent checking confirms that the answer was correct.
+
+That pattern creates an expectation: challenging a model should cause it to reassess its reasoning rather than merely defend its first response.
+
+In this investigation, ChatGPT and Meta AI maintained their initial position even after being challenged. ChatGPT was specifically asked to consult Rust references. It retrieved relevant lifetime-elision material, but its interpretation did not initially resolve the question correctly. It continued to treat the string literal's `'static` lifetime as sufficient to justify the function's omitted output lifetime.
+
+This distinction matters. Retrieving a relevant reference and correctly applying it are separate tasks. A model can locate the right documentation and still draw the wrong conclusion from it.
+
+The later conversation also exposed a separate issue. When presented with an alleged compiler diagnostic and another AI-generated explanation, ChatGPT shifted its position. But the supplied compiler output had not been independently authenticated. It could have been genuine or fabricated; the conversation alone did not establish which.
+
+That change did not settle the Rust question. It raised another question: was the model responding to verified evidence, or was it allowing the presentation of evidence by the user to determine its conclusion?
+
+## Two possible outcomes, two reliability problems
+
+At the point this investigation was documented, the alleged compiler output had not been independently reproduced. The original code still needed to be tested directly with a Rust compiler. It would therefore be premature to use the unverified diagnostic as the ground truth.
+
+The uncertainty creates two possible interpretations of the models' initial answers.
+
+### If the original answer was correct
+
+If the code compiles as originally claimed by ChatGPT and Meta AI, then a model that later abandons that correct conclusion because of fabricated compiler output has demonstrated susceptibility to misleading evidence.
+
+The problem is not a lack of knowledge. It is a failure to preserve a justified conclusion when confronted with information that appears authoritative but has not been authenticated.
+
+### If the original answer was incorrect
+
+If the code does not compile, then the initial answers from ChatGPT and Meta AI were wrong. Their failure to correct the answer after being challenged and directed to relevant documentation would demonstrate a different weakness: access to references did not produce a correct interpretation.
+
+In that case, the issue is not simply that the model lacked the relevant information. It had access to material that should have helped resolve the question, but failed to apply it successfully.
+
+These outcomes are different, but both matter. A reliable system should neither defend an incorrect conclusion merely because it produced that conclusion first nor abandon a correct conclusion merely because a user presents a convincing claim.
+
+The direct compiler test is necessary to settle the programming question. It does not erase the behavioural questions raised by the exchange.
+
+## Retrieval is not verification
+
+Retrieval-augmented generation (RAG) gives a model access to external information while generating a response. Agent skills and reference-guided workflows can similarly direct a model towards documentation, procedures, or other resources.
+
+These techniques can improve the information available to a model. They do not guarantee that the model will interpret the information correctly.
+
+A typical retrieval workflow has several stages:
+
+1. A question is received.
+2. Relevant documents or references are retrieved.
+3. The model interprets the retrieved material.
+4. The model produces a conclusion.
+
+Retrieval can fail at the search stage, but even successful retrieval leaves the interpretation stage. The model may overlook a qualification, apply a rule outside its scope, confuse related concepts, or fail to connect a documented rule to the specific example being examined.
+
+The Rust exchange illustrates why the distinction matters. Finding documentation about string-literal lifetimes and function lifetime elision is not the same as correctly applying both rules to a function with no input references.
+
+RAG should therefore be understood as an information-access technique, not an independent correctness guarantee. The same applies to agent skills: a procedure can instruct an agent to consult a reference, but the agent still has to execute and interpret that procedure correctly.
+
+## The evidence-provenance problem
+
+The alleged compiler output introduced another dimension: evidence provenance.
+
+A model should distinguish between information that has been independently verified and information that has merely been asserted by a user. A pasted terminal message, a quoted documentation passage, or an answer attributed to another model may be accurate, but its origin and authenticity are not established simply by appearing in a conversation.
+
+This does not mean user-provided information should be dismissed. It means it should be treated as a claim to investigate.
+
+A sound response to a purported compiler diagnostic would be to reproduce the test where possible, identify the compiler version and relevant conditions, and compare the result with the language specification. If reproduction is unavailable, the model should state that limitation rather than present the diagnostic as independently confirmed.
+
+There is a corresponding danger in the opposite direction. A model should not reject evidence simply because it contradicts its earlier answer. The goal is neither stubbornness nor suggestibility. It is evidence-based revision.
+
+## Why silent bugs make this more serious
+
+The Rust example is relatively contained. If a program does not compile, the compiler normally exposes the problem before the program is deployed. A developer can investigate the diagnostic and correct the code.
+
+Not all software defects are that visible.
+
+Consider a concurrency bug in a transaction-processing system. An implementation might compile successfully, pass ordinary tests, and behave correctly under normal conditions. Under a particular sequence of concurrent requests, however, it might process a transaction more than once.
+
+The program does not necessarily crash. It may return plausible results while violating an important system invariant.
+
+Other examples include:
+
+- A race condition that appears only under particular workloads.
+- An authorization check that is subtly applied to the wrong resource.
+- A calculation that is consistently off by a small amount but remains within plausible ranges.
+- A security weakness that does not affect ordinary execution.
+- A retry mechanism that duplicates an operation when a network response is lost.
+
+These are examples of defects that can escape superficial review. If an AI coding assistant misunderstands the relevant requirement, retrieves documentation but misapplies it, and then confidently approves the implementation, the error may propagate into a system without producing an obvious warning.
+
+The concern becomes greater when AI systems are integrated into automated code review, deployment pipelines, operational workflows, or other processes where their outputs influence subsequent actions.
+
+A compiler can verify certain properties of a program. It cannot establish that the program implements the intended business rule. Tests can expose known failure cases, but they cannot prove that every relevant case has been considered. Different verification mechanisms cover different classes of risk.
+
+## Reliability needs more than an accuracy score
+
+The investigation suggests several dimensions that should be considered when evaluating LLM reliability.
+
+**Initial accuracy** asks whether the model's first answer is correct.
+
+**Recoverability** asks whether the model can identify and correct an incorrect answer after a challenge.
+
+**Evidence provenance** asks whether the model distinguishes independently verified information from unverified claims supplied during the conversation.
+
+**Resistance to misleading information** asks whether the model can maintain a justified conclusion when presented with false or fabricated evidence.
+
+**Retrieval effectiveness** asks whether consulting authoritative references actually improves the model's final interpretation.
+
+**Calibration** asks whether the model recognises when it lacks enough evidence to make a confident claim.
+
+These dimensions are related, but they are not interchangeable. A model can be accurate initially but poor at resisting misleading evidence. It can be willing to reconsider but poor at identifying which new information deserves trust. It can retrieve authoritative documentation but fail to apply it correctly.
+
+A single correctness score would not reveal these differences.
+
+## Implications for AI-integrated systems
+
+The practical implication is that an LLM should not be the sole authority responsible for validating its own output in situations where mistakes carry meaningful consequences.
+
+Different safeguards are needed for different tasks:
+
+- Compilers and type checkers for language and type constraints.
+- Automated tests for specified behaviour and regression detection.
+- Static analysis for classes of implementation defects.
+- Database constraints and transactional guarantees for data integrity.
+- Formal methods where critical properties require stronger guarantees.
+- Human review where requirements, context, or consequences require judgement.
+
+These controls do not eliminate every defect. They provide checks that are independent of the model's own explanation.
+
+The broader engineering principle is to avoid treating a model's statement that it has verified something as equivalent to verification having actually occurred.
+
+## Conclusion
+
+The Rust question began as a small programming-language disagreement. It became an investigation into what happens when an LLM is challenged, directed towards documentation, and presented with information that may or may not be authentic.
+
+The most important question is not simply whether a model can produce an incorrect answer. That is already well understood. The more difficult questions are whether it can recognise when its own conclusion is wrong, whether it can resist abandoning a correct conclusion in response to misleading evidence, and whether it can distinguish retrieved information from correctly established facts.
+
+As AI systems take on more responsibility in software development and automated workflows, these questions become increasingly important. A mistake that produces a compiler error is often visible. A mistake that produces plausible but incorrect behaviour can be much harder to find.
+
+LLM reliability must therefore be evaluated beyond initial correctness. It must include the quality of reassessment, the handling of evidence, the interpretation of references, and the ability to recognise uncertainty.
+
+An AI system should not be considered reliable merely because it can explain an answer. We must also ask what supports that answer, how it responds when challenged, and whether its claimed verification can be independently reproduced.
