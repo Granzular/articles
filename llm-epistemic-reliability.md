@@ -87,9 +87,9 @@ The problem is not a lack of knowledge. It is a failure to preserve a justified 
 
 ### If the original answer was incorrect
 
-If the code does not compile, then the initial answers from ChatGPT and Meta AI were wrong. Their failure to correct the answer after being challenged and directed to relevant documentation would demonstrate a different weakness: access to references did not produce a correct interpretation.
+If the code does not compile, then the initial answers from ChatGPT and Meta AI were wrong. Their responses after the initial challenge were not identical, however. ChatGPT continued to defend its answer even after consulting lifetime-elision material. Meta AI maintained its answer through the initial challenge but corrected it after being explicitly directed to check the Rust reference materials. This distinction matters: the correction came later, but the model did eventually identify the difference between the literal's `'static` lifetime and the function signature's missing output lifetime.
 
-In that case, the issue is not simply that the model lacked the relevant information. It had access to material that should have helped resolve the question, but failed to apply it successfully.
+The exchange therefore shows different levels of recoverability under different prompting conditions. ChatGPT's retrieval did not produce a correct interpretation at that stage; Meta AI's later reference check did.
 
 These outcomes are different, but both matter. A reliable system should neither defend an incorrect conclusion merely because it produced that conclusion first nor abandon a correct conclusion merely because a user presents a convincing claim.
 
