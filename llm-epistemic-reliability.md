@@ -2,6 +2,7 @@
 layout: post
 title: "Beyond Correctness: An Investigation into the Epistemic Reliability of Large Language Models"
 date: 2026-12-21
+permalink: /articles/llm-epistemic-reliability/
 categories: [artificial-intelligence, software-engineering]
 ---
 
