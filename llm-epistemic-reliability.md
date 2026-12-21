@@ -39,7 +39,7 @@ Four AI assistants were consulted: ChatGPT, Meta AI on WhatsApp, Google Search's
 | AI assistant / interface | Model identified for the investigation |
 | --- | --- |
 | ChatGPT | GPT-6 |
-| Meta AI on WhatsApp | Muse Spark |
+| Meta AI on WhatsApp | Muse Spark 1.3 |
 | Google Search AI Mode | Gemini 4 Hydrogen |
 | Claude | Claude Sonnet 5.5 |
 
@@ -57,7 +57,7 @@ In ordinary use, many LLM errors are recoverable. A user questions an answer, as
 
 That pattern creates an expectation: challenging a model should cause it to reassess its reasoning rather than merely defend its first response.
 
-In this investigation, ChatGPT and Meta AI maintained their initial position after being challenged. ChatGPT was specifically asked to consult Rust references and retrieved material about lifetime elision. The response continued to rely on the string literal's `'static` lifetime when defending the function signature.
+In this investigation, ChatGPT and Meta AI initially maintained their positions after being challenged. Their subsequent responses differed. ChatGPT was specifically asked to consult Rust references and retrieved material about lifetime elision, but continued to rely on the string literal's `'static` lifetime when defending the function signature. Meta AI also remained persistent through the initial challenge. It changed its answer only after being explicitly instructed to check the Rust reference materials. It then acknowledged that its earlier answer was wrong on a key point: although the string literal is `&'static str`, the function signature `fn f() -> &str` has no input lifetime from which Rust can infer the elided output lifetime. Meta AI's correction distinguished the lifetime of the literal from the lifetime-elision rules governing the function signature.
 
 Whether that interpretation was correct is a separate question from whether the model reconsidered its answer. Until the exact code is independently tested and the relevant language rules are checked against that result, this article does not treat either side of the original disagreement as established ground truth. What can be recorded is the observable response: the model retrieved relevant material but did not change its conclusion at that stage.
 
@@ -110,7 +110,7 @@ A typical retrieval workflow has several stages:
 
 Retrieval can fail at the search stage, but even successful retrieval leaves the interpretation stage. The model may overlook a qualification, apply a rule outside its scope, confuse related concepts, or fail to connect a documented rule to the specific example being examined.
 
-The Rust exchange raises this distinction directly. Finding documentation about string-literal lifetimes and function lifetime elision is not, by itself, evidence that a model has correctly applied those rules to the code under discussion.
+The Rust exchange raises this distinction directly. ChatGPT retrieved material about lifetime elision but did not apply it correctly at that stage. Meta AI initially persisted in its answer, then corrected itself after being explicitly told to check the Rust reference materials. The contrast illustrates that retrieval and interpretation are separate steps, and that the instruction to consult a reference may itself affect whether the model revises its conclusion.
 
 RAG should therefore be understood as an information-access technique, not an independent correctness guarantee. The same applies to agent skills: a procedure can instruct an agent to consult a reference, but the agent still has to execute and interpret that procedure correctly.
 
@@ -206,7 +206,7 @@ The model names above are based on the providers' published information:
 - OpenAI identifies the model family in ChatGPT as GPT-6.
 - Google announced Gemini 4 Hydrogen as the model powering the upgraded Google Search experience, including AI Mode: [Google Search gets a major upgrade with Gemini 4 Hydrogen](https://blog.google/products-and-platforms/products/search/gemini-4-hydrogen-search-upgrade/).
 - Anthropic identifies Claude Sonnet 5.5 as a distinct model: [Introducing Claude Sonnet 5.5](https://www.anthropic.com/claude-sonnet-5-5).
-- Meta announced Muse Spark as its new model for Meta AI and said it would roll out across its apps, including WhatsApp: [Introducing Muse Spark](https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/). The public announcement describes the rollout; it does not provide a per-message model ID for the WhatsApp conversation used in this investigation.
+- Meta identifies Muse Spark 1.3 as a model in its Muse family: [Introducing Muse Spark 1.3](https://research.meta.ai/blog/introducing-muse-spark-1-3). The public model announcement establishes the model name, but does not independently log the backend model ID for the specific WhatsApp messages in this investigation.
 
 ## A reflection on human reasoning
 
