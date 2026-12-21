@@ -34,7 +34,16 @@ fn f() -> &str {
 
 The question was straightforward: is this valid Rust, and will it compile?
 
-Four models were consulted: ChatGPT, Meta AI, Gemini, and Claude. Their initial answers split evenly. ChatGPT and Meta AI said the code was valid. Gemini and Claude said it would not compile.
+Four AI assistants were consulted: ChatGPT, Meta AI on WhatsApp, Google Search's AI Mode, and Claude. The model names associated with those products at the time of writing are listed below. Their initial answers split evenly. ChatGPT and Meta AI said the code was valid. Google AI Mode and Claude said it would not compile.
+
+| AI assistant / interface | Model identified for the investigation |
+| --- | --- |
+| ChatGPT | GPT-6 |
+| Meta AI on WhatsApp | Muse Spark |
+| Google Search AI Mode | Gemini 4 Hydrogen |
+| Claude | Claude Sonnet 5.5 |
+
+These names identify the publicly documented model or model family associated with each interface, not necessarily a version-level execution record for every response. Consumer interfaces can route requests or update models without exposing a stable model ID in the conversation. In particular, the Meta and Google names are based on their published product/model information; the exact backend version used for each historical message was not independently logged. The ChatGPT and Claude names should likewise be understood as the models selected or identified for the sessions, not as API snapshot identifiers.
 
 The disagreement was not especially surprising by itself. Models can disagree on technical questions. What made the exchange worth investigating was what happened when the answers were challenged.
 
@@ -189,6 +198,15 @@ As AI systems take on more responsibility in software development and automated 
 LLM reliability must therefore be evaluated beyond initial correctness. It must include the quality of reassessment, the handling of evidence, the interpretation of references, and the ability to recognise uncertainty.
 
 An AI system should not be considered reliable merely because it can explain an answer. We must also ask what supports that answer, how it responds when challenged, and whether its claimed verification can be independently reproduced.
+
+## Model identification sources
+
+The model names above are based on the providers' published information:
+
+- OpenAI identifies the model family in ChatGPT as GPT-6.
+- Google announced Gemini 4 Hydrogen as the model powering the upgraded Google Search experience, including AI Mode: [Google Search gets a major upgrade with Gemini 4 Hydrogen](https://blog.google/products-and-platforms/products/search/gemini-4-hydrogen-search-upgrade/).
+- Anthropic identifies Claude Sonnet 5.5 as a distinct model: [Introducing Claude Sonnet 5.5](https://www.anthropic.com/claude-sonnet-5-5).
+- Meta announced Muse Spark as its new model for Meta AI and said it would roll out across its apps, including WhatsApp: [Introducing Muse Spark](https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/). The public announcement describes the rollout; it does not provide a per-message model ID for the WhatsApp conversation used in this investigation.
 
 ## A reflection on human reasoning
 
