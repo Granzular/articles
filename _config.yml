@@ -1,0 +1,25 @@
+title: "Granzular | Technical Articles"
+description: "Technical writing on software engineering, computer science, and technology."
+url: "https://granzular.github.io"
+baseurl: "/articles"
+
+theme: minima
+markdown: kramdown
+highlighter: rouge
+permalink: /articles/:title/
+
+header_pages:
+  - index.md
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE
+  - scripts/
+  - tutorial_notes/
+  - vendor/
