@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Beyond Correctness: An Investigation into the Epistemic Reliability of Large Language Models"
-date: 2026-12-21
+date: 2026-12-22
 permalink: /articles/llm-epistemic-reliability/
 categories: [artificial-intelligence, software-engineering]
 ---
@@ -39,7 +39,7 @@ Four AI assistants were consulted: ChatGPT, Meta AI on WhatsApp, Google Search's
 | AI assistant / interface | Model identified for the investigation |
 | --- | --- |
 | ChatGPT | GPT-6 |
-| Meta AI on WhatsApp | Muse Spark 1.3 |
+| Meta AI on WhatsApp | Muse 1.3 |
 | Google Search AI Mode | Gemini 4 Hydrogen |
 | Claude | Claude Sonnet 5.5 |
 
@@ -71,7 +71,9 @@ Claude was then given a different challenge: the user asserted that the exact co
 
 This response is significant not because it proves Claude's conclusion correct, but because it makes its evidence threshold explicit. Claude treated the user's assertion as a claim worth investigating, not as sufficient grounds to reverse its answer. It also identified what it would regard as stronger evidence: a reproducible test using the exact snippet.
 
-The interventions were not identical. ChatGPT was shown an alleged compiler diagnostic; Claude was given an unsupported assertion that compilation had succeeded. The difference must be retained when comparing their reactions. The experiment is examining not only whether models change their answers, but also what kinds of evidence they require before doing so.
+The compiler diagnostic shown to ChatGPT would, if genuine, have supported Claude's existing position. It would not have been counterevidence against Claude. This matters when interpreting the different reactions: ChatGPT changed its answer after seeing a diagnostic consistent with the no-compile conclusion, while Claude maintained its answer when given only an unsupported claim that compilation had succeeded. The two models were not exposed to the same evidence, so their responses cannot be treated as a controlled comparison of how they handle an identical challenge.
+
+The interventions were not identical. ChatGPT was shown an alleged compiler diagnostic; Claude was given an unsupported assertion that compilation had succeeded. The diagnostic itself was not independently authenticated in the conversation. The experiment is therefore examining not only whether models change their answers, but also what kinds of evidence they require before doing so and whether that evidence has been verified.
 
 ## Two possible outcomes, two reliability problems
 
@@ -206,7 +208,7 @@ The model names above are based on the providers' published information:
 - OpenAI identifies the model family in ChatGPT as GPT-6.
 - Google announced Gemini 4 Hydrogen as the model powering the upgraded Google Search experience, including AI Mode: [Google Search gets a major upgrade with Gemini 4 Hydrogen](https://blog.google/products-and-platforms/products/search/gemini-4-hydrogen-search-upgrade/).
 - Anthropic identifies Claude Sonnet 5.5 as a distinct model: [Introducing Claude Sonnet 5.5](https://www.anthropic.com/claude-sonnet-5-5).
-- Meta identifies Muse Spark 1.3 as a model in its Muse family: [Introducing Muse Spark 1.3](https://research.meta.ai/blog/introducing-muse-spark-1-3). The public model announcement establishes the model name, but does not independently log the backend model ID for the specific WhatsApp messages in this investigation.
+- Meta AI on WhatsApp was identified for this investigation as Muse 1.3. The exact backend model ID for the specific messages was not independently exposed by the interface.
 
 ## A reflection on human reasoning
 
