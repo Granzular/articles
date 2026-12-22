@@ -1,3 +1,8 @@
+---
+layout: default
+description: "Lecture notes covering programming fundamentals, Python basics, and practical space-science demonstrations."
+---
+
 ## Table Of Content
  **Module A - INTRO:**
 - What is programming?
