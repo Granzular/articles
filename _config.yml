@@ -1,7 +1,8 @@
 title: "Granzular"
-description: "Technical writing on software engineering, computer science, and technology."
+description: "Technical articles and notes on software engineering, computer science, and technology."
 url: "https://granzular.github.io"
 baseurl: "/articles"
+lang: en
 
 theme: minima
 markdown: kramdown
