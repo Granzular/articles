@@ -18,11 +18,31 @@ The repository contains the source Markdown files and Jekyll configuration used 
 ## Repository structure
 
 - `_config.yml` — Jekyll site configuration.
-- `index.md` — Published article index.
+- `index.md` — Published website homepage and article index.
 - `*.md` — Article source files.
 - `.github/workflows/pages.yml` — GitHub Actions workflow for building and deploying the site.
 - `scripts/` — Supporting scripts.
 - `tutorial_notes/` — Working notes and learning material.
+
+## Local development
+
+You need Ruby and RubyGems installed.
+
+1. Install Jekyll, the Minima theme, and the plugins used by the site:
+
+   ```sh
+   gem install jekyll minima jekyll-feed jekyll-seo-tag
+   ```
+
+2. From the repository root, start the local server:
+
+   ```sh
+   jekyll serve --baseurl ""
+   ```
+
+3. Open [http://localhost:4000](http://localhost:4000) in your browser. Jekyll rebuilds the site when you save changes; refresh the page to see them.
+
+Use the empty local base URL because the production site is published under GitHub Pages' `/articles` path.
 
 ## Publishing
 
