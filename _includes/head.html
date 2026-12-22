@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     {%- assign seo_title = page.title -%}
-    {%- if page.layout == "post" and page.content contains "<h1" -%}
+    {%- if page.content contains "<h1" -%}
       {%- assign seo_title = page.content | split: "</h1>" | first | strip_html | strip -%}
     {%- endif -%}
     {%- assign document_title = seo_title | default: site.title -%}
