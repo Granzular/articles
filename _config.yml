@@ -1,4 +1,4 @@
-title: "Granzular | Technical Articles"
+title: "Granzular"
 description: "Technical writing on software engineering, computer science, and technology."
 url: "https://granzular.github.io"
 baseurl: "/articles"
@@ -21,5 +21,4 @@ exclude:
   - README.md
   - LICENSE
   - scripts/
-  - tutorial_notes/
   - vendor/

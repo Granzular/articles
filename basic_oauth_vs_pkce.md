@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "OAuth 2.0 vs OAuth 2.0 + PKCE (A Practical Comparison)"
-permalink: /articles/basic-oauth-vs-pkce/
+permalink: /basic-oauth-vs-pkce/
 ---
 
 # OAuth 2.0 vs OAuth 2.0 + PKCE (A Practical Comparison)
