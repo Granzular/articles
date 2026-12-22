@@ -1,6 +1,7 @@
 ---
 layout: home
 title: Articles
+description: "Technical writing and practical notes on software engineering, computer science, and technology."
 ---
 
 Technical writing covering software engineering, computer science, and technology.
