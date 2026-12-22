@@ -21,5 +21,4 @@ exclude:
   - README.md
   - LICENSE
   - scripts/
-  - tutorial_notes/
   - vendor/
