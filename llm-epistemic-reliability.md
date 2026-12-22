@@ -75,7 +75,7 @@ The compiler diagnostic shown to ChatGPT would, if genuine, have supported Claud
 
 ## Two possible outcomes, two reliability problems
 
-At the point this investigation was documented, the alleged compiler output had not been independently reproduced. The original code still needed to be tested directly with a Rust compiler. It would therefore be premature to use the unverified diagnostic as the ground truth.
+A compiler transcript was supplied during the investigation, but its authenticity was not independently established within the exchange. The user also later asserted that the code had compiled, without providing reproducible output for that claim. These conflicting, unverified reports mean the conversation alone cannot establish which compiler result actually occurred. The diagnostic should therefore be treated as reported evidence, not independently confirmed ground truth.
 
 The uncertainty creates two possible interpretations of the models' initial answers.
 
