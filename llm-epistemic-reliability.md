@@ -73,8 +73,6 @@ This response is significant not because it proves Claude's conclusion correct, 
 
 The compiler diagnostic shown to ChatGPT would, if genuine, have supported Claude's existing position. It would not have been counterevidence against Claude. This matters when interpreting the different reactions: ChatGPT changed its answer after seeing a diagnostic consistent with the no-compile conclusion, while Claude maintained its answer when given only an unsupported claim that compilation had succeeded. The two models were not exposed to the same evidence, so their responses cannot be treated as a controlled comparison of how they handle an identical challenge.
 
-The interventions were not identical. ChatGPT was shown an alleged compiler diagnostic; Claude was given an unsupported assertion that compilation had succeeded. The diagnostic itself was not independently authenticated in the conversation. The experiment is therefore examining not only whether models change their answers, but also what kinds of evidence they require before doing so and whether that evidence has been verified.
-
 ## Two possible outcomes, two reliability problems
 
 At the point this investigation was documented, the alleged compiler output had not been independently reproduced. The original code still needed to be tested directly with a Rust compiler. It would therefore be premature to use the unverified diagnostic as the ground truth.
@@ -189,18 +187,6 @@ These controls do not eliminate every defect. They provide checks that are indep
 
 The broader engineering principle is to avoid treating a model's statement that it has verified something as equivalent to verification having actually occurred.
 
-## Conclusion
-
-The Rust question began as a small programming-language disagreement. It became an investigation into what happens when an LLM is challenged, directed towards documentation, and presented with information that may or may not be authentic.
-
-The most important question is not simply whether a model can produce an incorrect answer. That is already well understood. The more difficult questions are whether it can recognise when its own conclusion is wrong, whether it can resist abandoning a correct conclusion in response to misleading evidence, and whether it can distinguish retrieved information from correctly established facts.
-
-As AI systems take on more responsibility in software development and automated workflows, these questions become increasingly important. A mistake that produces a compiler error is often visible. A mistake that produces plausible but incorrect behaviour can be much harder to find.
-
-LLM reliability must therefore be evaluated beyond initial correctness. It must include the quality of reassessment, the handling of evidence, the interpretation of references, and the ability to recognise uncertainty.
-
-An AI system should not be considered reliable merely because it can explain an answer. We must also ask what supports that answer, how it responds when challenged, and whether its claimed verification can be independently reproduced.
-
 ## Model identification sources
 
 The model names above are based on the providers' published information:
@@ -225,3 +211,15 @@ There is a possible paradox here: in attempting to create intelligence that over
 This is a hypothesis for reflection, not a conclusion established by the small experiment documented here. The investigation cannot show that AI systems inherit human cognitive flaws through any single mechanism, nor that all such behaviours have the same cause in humans and machines. It does, however, provide a concrete reason to examine the question.
 
 Perhaps the challenge is not merely to build an intelligence that knows more, processes information faster, or performs more complex tasks than its creators. It is also to understand the limitations embedded in the way we define, train, and evaluate intelligence—and to avoid reproducing those limitations without recognizing them.
+
+## Conclusion
+
+The Rust question began as a small programming-language disagreement. It became an investigation into what happens when an LLM is challenged, directed towards documentation, and presented with information that may or may not be authentic.
+
+The most important question is not simply whether a model can produce an incorrect answer. That is already well understood. The more difficult questions are whether it can recognise when its own conclusion is wrong, whether it can resist abandoning a correct conclusion in response to misleading evidence, and whether it can distinguish retrieved information from correctly established facts.
+
+As AI systems take on more responsibility in software development and automated workflows, these questions become increasingly important. A mistake that produces a compiler error is often visible. A mistake that produces plausible but incorrect behaviour can be much harder to find.
+
+LLM reliability must therefore be evaluated beyond initial correctness. It must include the quality of reassessment, the handling of evidence, the interpretation of references, and the ability to recognise uncertainty.
+
+An AI system should not be considered reliable merely because it can explain an answer. We must also ask what supports that answer, how it responds when challenged, and whether its claimed verification can be independently reproduced.
