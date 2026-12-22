@@ -1,6 +1,5 @@
 ---
 layout: post
-title: "OAuth 2.0 vs OAuth 2.0 + PKCE (A Practical Comparison)"
 permalink: /basic-oauth-vs-pkce/
 ---
 
