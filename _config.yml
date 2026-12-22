@@ -6,7 +6,7 @@ baseurl: "/articles"
 theme: minima
 markdown: kramdown
 highlighter: rouge
-permalink: /articles/:title/
+permalink: /:title/
 
 header_pages:
   - index.md
