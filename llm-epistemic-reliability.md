@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Beyond Correctness: An Investigation into the Epistemic Reliability of Large Language Models"
+description: "An investigation into large language model disagreement, self-correction, evidence provenance, and the limits of reference retrieval."
 date: 2026-12-22
 permalink: /llm-epistemic-reliability/
 categories: [artificial-intelligence, software-engineering]

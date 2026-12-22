@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "OAuth 2.0 vs OAuth 2.0 + PKCE (A Practical Comparison)"
+description: "A practical comparison of OAuth 2.0 Authorization Code Flow and PKCE, including security differences and Django implementation considerations."
 permalink: /basic-oauth-vs-pkce/
 ---
 

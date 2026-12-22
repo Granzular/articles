@@ -1,0 +1,34 @@
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    {%- assign seo_title = page.title -%}
+    {%- if page.content contains "<h1" -%}
+      {%- assign seo_title = page.content | split: "</h1>" | first | strip_html | strip -%}
+    {%- endif -%}
+    {%- assign document_title = seo_title | default: site.title -%}
+    {%- if seo_title and seo_title != site.title -%}
+      {%- assign document_title = seo_title | append: " | " | append: site.title -%}
+    {%- endif -%}
+    {%- assign page_description = page.description | default: site.description -%}
+    {%- assign canonical_url = page.url | absolute_url -%}
+
+    <title>{{ document_title | escape }}</title>
+    <meta name="description" content="{{ page_description | strip_html | normalize_whitespace | escape }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="{{ site.title | escape }}">
+    <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+    <meta property="og:title" content="{{ document_title | escape }}">
+    <meta property="og:description" content="{{ page_description | strip_html | normalize_whitespace | escape }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ document_title | escape }}">
+    <meta name="twitter:description" content="{{ page_description | strip_html | normalize_whitespace | escape }}">
+
+    <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
+    {%- feed_meta -%}
+</head>
