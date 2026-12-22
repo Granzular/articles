@@ -12,8 +12,8 @@ The repository contains the source Markdown files and Jekyll configuration used 
 
 | Article | Focus |
 | --- | --- |
-| [Beyond Correctness: An Investigation into the Epistemic Reliability of Large Language Models](https://granzular.github.io/articles/articles/llm-epistemic-reliability/) | Model disagreement, evidence handling, correction behaviour, and the limits of AI-assisted verification. |
-| [OAuth 2.0 vs OAuth 2.0 + PKCE: A Practical Comparison](https://granzular.github.io/articles/articles/basic-oauth-vs-pkce/) | A practical comparison of the OAuth 2.0 Authorization Code Flow and PKCE. |
+| [Beyond Correctness: An Investigation into the Epistemic Reliability of Large Language Models](https://granzular.github.io/articles/llm-epistemic-reliability/) | Model disagreement, evidence handling, correction behaviour, and the limits of AI-assisted verification. |
+| [OAuth 2.0 vs OAuth 2.0 + PKCE: A Practical Comparison](https://granzular.github.io/articles/basic-oauth-vs-pkce/) | A practical comparison of the OAuth 2.0 Authorization Code Flow and PKCE. |
 
 ## Repository structure
 
