@@ -12,3 +12,8 @@ Technical writing covering software engineering, computer science, and technolog
 
 - [OAuth 2.0 vs OAuth 2.0 + PKCE: A Practical Comparison]({{ '/basic-oauth-vs-pkce/' | relative_url }})  
   A practical comparison of the standard Authorization Code Flow and its PKCE extension.
+
+## Tutorial Notes
+
+- [Introduction to Programming: Python for Space Exploration]({{ '/tutorial_notes/intro-to-programming-python-futa-spaceclub.html' | relative_url }})  
+  Lecture notes covering programming fundamentals, Python basics, and practical space-science demos.
